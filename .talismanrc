@@ -31,6 +31,8 @@ fileignoreconfig:
   checksum: 8f914eee4ffa0b1aca240b4ae7380d033ada920473b8dd963986fc9f89cfc8cb
 - filename: .kiro/skills/openspec-sync-specs/SKILL.md
   checksum: 0cb83e0b9630ee24b24df9236c58ccba145d3c9594a2dadc1a0fa1a1a58448e5
+- filename: .kiro/steering/security-review.md
+  checksum: 8736439ce36cc32f1b8a7cc2a45e2839bdf55586f72b596d1801557a9e02dcdc
 - filename: .kiro/prompts/opsx-explore.prompt.md
   checksum: 0c21bba79c3b1f0de2f1c631db8e8895c6b8647174179e46150330b440301505
 - filename: .kiro/prompts/opsx-continue.prompt.md
