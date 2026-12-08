@@ -273,6 +273,41 @@ slugs, statuses, locations and run metadata only.
 - Merge keeps the later `recorded_at`.
 - Artifact file names: `tmp/repo-trace-functional.json`, `tmp/repo-trace-performance.json`.
 
+## Verification
+
+Evidence for task 3.6 (dispatch App and the greeter-docs consumer, S10).
+
+- **App permissions.** greeterhq-dispatch installation 179936723 has
+  permissions `{"contents":"write","metadata":"read"}` and
+  `repository_selection: selected`. The org's installation page shows
+  "Only select repositories": greeter-acceptance, greeter-docs. The
+  installation's repository list could not be read through the API (HTTP 403,
+  it needs an installation token), so the repository list rests on the
+  installation page.
+- **Accepted deviation.** Task 3.6 said "only greeter-docs". The same App also
+  carries `channel-released` from `greeter-cli/.github/workflows/cd.yml` and
+  `greeter-http/.github/workflows/cd.yml` to greeter-acceptance
+  (`publish-channel-ledger`), so access to greeter-acceptance is required.
+  Every use mints a token for exactly one repository (`repositories:
+  greeter-docs` or `repositories: greeter-acceptance`) with
+  `permission-contents: write`, so no single token reaches both.
+  greeter-acceptance passes the dispatch payload through `env` and validates it
+  with `bin/resolve` before use (`record.yml` header).
+- **Credentials in greeter-core.** `DISPATCH_APP_CLIENT_ID` is a repository
+  variable (`gh variable list`) and `DISPATCH_APP_PRIVATE_KEY` is a repository
+  secret (`gh secret list`).
+- **S10, payload.** greeter-docs does not read the dispatch payload. The
+  `docs.yml` header says "Nothing in a docs-refresh dispatch is read", and
+  `client_payload` appears nowhere in its workflows, lib or bin. It rebuilds
+  from main and fetches from a fixed list of producer repos
+  (`repositories: greeter-core,greeter-cli,greeter-http,greeter-acceptance`,
+  `docs.yml` line 52) using a separate read-only App. This meets the intent of
+  S10 (a dispatch cannot choose what is fetched) and is stronger than
+  allowlisting `client_payload[repo]`.
+- **S10, schema.** greeter-docs validates the trace schema:
+  `lib/greeter_docs/adapters/artifact_trace_source.rb` line 44 rejects any
+  schema other than `greeterhq.repo-trace.v1`.
+
 ## Follow-up
 - Remove the old `# Scenario:` comments from the existing specs in a later
   change; the `requirement:`/`scenario:` tags replace them. They are left alone
