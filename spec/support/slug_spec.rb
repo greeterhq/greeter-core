@@ -69,7 +69,25 @@ RSpec.describe 'RepoTrace::Slug' do
       'Trace job merges and uploads on main and schedule' => 'trace-job-merges-and-uploads-on-main-and-schedule',
       'Notify-docs dispatches docs-refresh' => 'notify-docs-dispatches-docs-refresh',
       'Workflow credentials are least-privilege' => 'workflow-credentials-are-least-privilege',
-      'Only tag pushes publish' => 'only-tag-pushes-publish'
+      'Only tag pushes publish' => 'only-tag-pushes-publish',
+      'CI fails on a known advisory' => 'ci-fails-on-a-known-advisory',
+      'Advisory in the lockfile fails and is named' => 'advisory-in-the-lockfile-fails-and-is-named',
+      'Security Test job audits the installed lockfile' => 'security-test-job-audits-the-installed-lockfile',
+      'Publish waits for the Security Test job' => 'publish-waits-for-the-security-test-job',
+      'Every action is pinned to a commit SHA' => 'every-action-is-pinned-to-a-commit-sha',
+      'Tag-only action fails the pin check' => 'tag-only-action-fails-the-pin-check',
+      'SHA without an exact tag comment fails the pin check' =>
+        'sha-without-an-exact-tag-comment-fails-the-pin-check',
+      'Acceptance reusable workflows stay on a suite tag' => 'acceptance-reusable-workflows-stay-on-a-suite-tag',
+      'Workflows in this repo pin every action' => 'workflows-in-this-repo-pin-every-action',
+      'Lint job installs and runs pinact' => 'lint-job-installs-and-runs-pinact',
+      'Dependabot opens update PRs for bundler and GitHub Actions' =>
+        'dependabot-opens-update-prs-for-bundler-and-github-actions',
+      'Both ecosystems update weekly' => 'both-ecosystems-update-weekly',
+      'Minor and patch updates are grouped and labelled' => 'minor-and-patch-updates-are-grouped-and-labelled',
+      'The gem declares zero runtime dependencies' => 'the-gem-declares-zero-runtime-dependencies',
+      'Gemspec has no runtime dependencies' => 'gemspec-has-no-runtime-dependencies',
+      'The scanner is a development-only dependency' => 'the-scanner-is-a-development-only-dependency'
     }
   end
 

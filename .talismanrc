@@ -91,6 +91,18 @@ fileignoreconfig:
   checksum: a5a6a0623dbd535c73eeec4f6f7f742988de8254e6fa4708e6526af03735eb9e
 - filename: spec/domain/guest_name_spec.rb
   checksum: 59c3ccbf8d037f6198f2010feb79060906cfab076019e788bb66795603a3cd1f
+- filename: spec/fixtures/action_pins/sha_without_comment.yml
+  checksum: 139a10604d0594dd8d57514bf638b794595eb071a57d0ac7697ac0bb3204be01
+- filename: spec/bin/check_action_pins_spec.rb
+  checksum: e13c74fa296d4228974e75db7844fb45b3ab5794ad86abfd91b5ac9befacfeda
+- filename: spec/fixtures/action_pins/tag_only.yml
+  checksum: 01df91d606bf29c72bdf2469bdea72f691fa46df447d5e72e8fb3bc4fe762d14
+- filename: spec/fixtures/action_pins/acceptance_refs.yml
+  checksum: 6aeaa16031faac31ecdc2e44f706df50c99a717b89acd0c5f2ebd9fc0de0a997
+- filename: spec/security_ci_spec.rb
+  checksum: a23a2826c85fdeb906d781acd8b5bc37970b5e1ddfea6d2aab84a0b792d64178
+- filename: spec/advisory_scan_spec.rb
+  checksum: dc211f6086ce390ef2ce6481cdfca21d7b1b57fc2446ade447d5ff00c8972898
 - filename: spec/fixtures/repo_trace/statuses_example.rb
   checksum: 9e7f098db63509929fa3061ae170e63da0edc5998ad8553686cfafff9c250b4c
 - filename: spec/support/repo_trace_formatter.rb
