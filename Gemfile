@@ -10,6 +10,7 @@ source 'https://rubygems.org'
 gemspec
 
 group :development, :test do
+  gem 'bundler-audit', require: false
   gem 'rake', require: false
   gem 'rspec', '~> 3.13'
   gem 'rubocop', require: false

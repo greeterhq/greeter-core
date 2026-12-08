@@ -2,6 +2,8 @@
 /.bundle/
 /vendor/bundle
 Gemfile.lock
+# Fixture lockfile for the advisory scan spec (add-dependency-scanning).
+!/spec/fixtures/advisory/Gemfile.lock
 *.gem
 
 # Ruby version managers

@@ -1,6 +1,6 @@
 fileignoreconfig:
 - filename: .github/workflows/ci.yml
-  checksum: 24b54032503cb1ce2638bd3bea611dd3a4dac0a5be96e313d13498123e063d88
+  checksum: 85b7d7de191c1d99f20c37a901009121de6e52637e54748d7408be67a6eb647d
 - filename: .kiro/skills/openspec-continue-change/SKILL.md
   checksum: 4f30cd4f72d805a5243416be5b39b0928c25687e76d00ee269cce794cca81080
 - filename: .kiro/prompts/opsx-new.prompt.md
@@ -52,11 +52,19 @@ fileignoreconfig:
 - filename: .kiro/prompts/opsx-bulk-archive.prompt.md
   checksum: f3ce90a87aa724e89e064c9c25ea60217cc8cfbaf82f8b9aa21b6fca25173aaa
 - filename: .rubocop.yml
-  checksum: e6e1ebb47bdd201b0dbcee144cd1321c86947c80dc5c7fff610c12138aa0f72e
+  checksum: 42a64a112411f9ed7c69f8158a581a9ff0792e1c949a027e74699628d7e31746
 - filename: README.md
-  checksum: 3d692725e20da022ceb97d80626c9a11693e14a3d02c759f20ed12fe2aefeeb3
+  checksum: 079e4322ccf4c6d7a99c1ce8b66f96bbcc7981ce36e6402004e6daace4286c4b
 - filename: bin/merge-repo-trace
   checksum: 955df41b1be421ff733cf4ce374d6e28d3a3245434d5cd1feb124ef8f0bc482a
+- filename: openspec/changes/add-dependency-scanning/proposal.md
+  checksum: 86a0ae644f6f084b70e6bce8ba4b67998d9b9cea40be38da5b93542468b8e9e8
+- filename: openspec/changes/add-dependency-scanning/specs/dependency-scanning/spec.md
+  checksum: 11aa2c42d1dd564b6b0730f885fc792112f67addd8f3921f947566f8395469f8
+- filename: openspec/changes/add-dependency-scanning/tasks.md
+  checksum: 8854c8cb91010c3b2dfcb7b5c5d90b093216a3469055ca6ba9f477d69605d9ba
+- filename: openspec/changes/add-dependency-scanning/design.md
+  checksum: e0721bd26cb55f8caf9ba4c44bf6953cdbca7776031335e9409d49f3fc4d108c
 - filename: openspec/changes/adopt-live-docs/proposal.md
   checksum: 6430f53d557ad1fadeef4312c4585a6225cd0b34e6ba6a7e042c3d17398186eb
 - filename: openspec/changes/adopt-live-docs/tasks.md
@@ -83,6 +91,18 @@ fileignoreconfig:
   checksum: a5a6a0623dbd535c73eeec4f6f7f742988de8254e6fa4708e6526af03735eb9e
 - filename: spec/domain/guest_name_spec.rb
   checksum: 59c3ccbf8d037f6198f2010feb79060906cfab076019e788bb66795603a3cd1f
+- filename: spec/fixtures/action_pins/sha_without_comment.yml
+  checksum: 139a10604d0594dd8d57514bf638b794595eb071a57d0ac7697ac0bb3204be01
+- filename: spec/bin/check_action_pins_spec.rb
+  checksum: e13c74fa296d4228974e75db7844fb45b3ab5794ad86abfd91b5ac9befacfeda
+- filename: spec/fixtures/action_pins/tag_only.yml
+  checksum: 01df91d606bf29c72bdf2469bdea72f691fa46df447d5e72e8fb3bc4fe762d14
+- filename: spec/fixtures/action_pins/acceptance_refs.yml
+  checksum: 6aeaa16031faac31ecdc2e44f706df50c99a717b89acd0c5f2ebd9fc0de0a997
+- filename: spec/security_ci_spec.rb
+  checksum: a23a2826c85fdeb906d781acd8b5bc37970b5e1ddfea6d2aab84a0b792d64178
+- filename: spec/advisory_scan_spec.rb
+  checksum: dc211f6086ce390ef2ce6481cdfca21d7b1b57fc2446ade447d5ff00c8972898
 - filename: spec/fixtures/repo_trace/statuses_example.rb
   checksum: 9e7f098db63509929fa3061ae170e63da0edc5998ad8553686cfafff9c250b4c
 - filename: spec/support/repo_trace_formatter.rb
