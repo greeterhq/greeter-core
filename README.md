@@ -124,6 +124,27 @@ tests that verify them passed.
   `DISPATCH_APP_CLIENT_ID` variable, the `DISPATCH_APP_PRIVATE_KEY` secret, and
   the `greeterhq-dispatch` app installed on greeter-docs.
 
+## Dependency scanning and action pinning
+
+- The `Security Test` job in CI runs `bundle install`, then
+  `bundle exec bundle-audit check --update`, and fails on any advisory,
+  naming the gem and the advisory. `Gemfile.lock` is gitignored (this is a
+  gem), so it audits the lockfile that `bundle install` creates in CI. It also
+  runs weekly, and `publish` waits for it. Run it locally with
+  `bundle exec bundle-audit check --update`.
+- `.github/dependabot.yml` opens weekly update PRs for `bundler` and
+  `github-actions`, with minor and patch updates grouped and the label
+  `dependencies`.
+- Every action in `.github/workflows/` is pinned to a full 40-character commit
+  SHA with the exact tag in a comment. To pin new or changed actions, run
+  `pinact run`. The `lint` job fails when an action is referenced by tag only
+  (`pinact run --fix=false --no-api -e '^greeterhq/greeter-acceptance/'`).
+  Reusable workflows from `greeterhq/greeter-acceptance` are excluded and stay
+  on a `vX.Y.Z` suite tag. Check the pins offline with
+  `ruby bin/check-action-pins .github/workflows/*.yml`.
+- The gem declares no runtime dependencies; `bundler-audit` is a development
+  dependency of the `Gemfile` only.
+
 
 ## Publishing to RubyGems.org
 

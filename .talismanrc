@@ -1,6 +1,6 @@
 fileignoreconfig:
 - filename: .github/workflows/ci.yml
-  checksum: 24b54032503cb1ce2638bd3bea611dd3a4dac0a5be96e313d13498123e063d88
+  checksum: 85b7d7de191c1d99f20c37a901009121de6e52637e54748d7408be67a6eb647d
 - filename: .kiro/skills/openspec-continue-change/SKILL.md
   checksum: 4f30cd4f72d805a5243416be5b39b0928c25687e76d00ee269cce794cca81080
 - filename: .kiro/prompts/opsx-new.prompt.md
@@ -52,9 +52,9 @@ fileignoreconfig:
 - filename: .kiro/prompts/opsx-bulk-archive.prompt.md
   checksum: f3ce90a87aa724e89e064c9c25ea60217cc8cfbaf82f8b9aa21b6fca25173aaa
 - filename: .rubocop.yml
-  checksum: e6e1ebb47bdd201b0dbcee144cd1321c86947c80dc5c7fff610c12138aa0f72e
+  checksum: 42a64a112411f9ed7c69f8158a581a9ff0792e1c949a027e74699628d7e31746
 - filename: README.md
-  checksum: 3d692725e20da022ceb97d80626c9a11693e14a3d02c759f20ed12fe2aefeeb3
+  checksum: 079e4322ccf4c6d7a99c1ce8b66f96bbcc7981ce36e6402004e6daace4286c4b
 - filename: bin/merge-repo-trace
   checksum: 955df41b1be421ff733cf4ce374d6e28d3a3245434d5cd1feb124ef8f0bc482a
 - filename: openspec/changes/add-dependency-scanning/proposal.md

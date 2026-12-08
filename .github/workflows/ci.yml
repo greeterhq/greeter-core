@@ -35,8 +35,8 @@ jobs:
     name: Linting
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: ruby/setup-ruby@v1
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           ruby-version: ${{ env.RUBY_VERSION }}
           bundler: ${{ env.BUNDLER_VERSION }}
@@ -49,6 +49,47 @@ jobs:
             --config .rubocop.yml \
             --format github
 
+      # Fails when an action is referenced by tag only (add-dependency-scanning).
+      # --no-api: no token, no network lookups. Reusable workflows from
+      # greeterhq/greeter-acceptance stay on a vX.Y.Z suite tag, not a SHA.
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
+        with:
+          go-version: stable
+
+      - name: Install pinact
+        run: |
+          go install github.com/suzuki-shunsuke/pinact/v5/cmd/pinact@v5.0.2
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Lint action pins
+        run: pinact run --fix=false --no-api -e '^greeterhq/greeter-acceptance/'
+
+  # Audits the lockfile that `bundle install` creates here. greeter-core is a
+  # gem and Gemfile.lock is gitignored, so there is no committed lockfile: this
+  # is the latest resolution of the Gemfile and gemspec. It does not wait for
+  # lint, uses no bundler-cache (so the lockfile is resolved fresh), and has no
+  # bypass: no --ignore, no continue-on-error. An advisory, or a failed
+  # advisory-database update, fails the job.
+  security:
+    name: Security Test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
+        with:
+          ruby-version: ${{ env.RUBY_VERSION }}
+          bundler: ${{ env.BUNDLER_VERSION }}
+
+      - name: Install gems
+        run: bundle install
+
+      - name: Audit gems for known advisories
+        run: bundle exec bundle-audit check --update
+
   # Runs the default *_spec.rb suite with the repo-trace formatter, and keeps
   # its partial trace for one day so the trace job can merge it.
   functional:
@@ -57,8 +98,8 @@ jobs:
     needs: lint
 
     steps:
-      - uses: actions/checkout@v5
-      - uses: ruby/setup-ruby@v1
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           ruby-version: ${{ env.RUBY_VERSION }}
           bundler: ${{ env.BUNDLER_VERSION }}
@@ -69,7 +110,7 @@ jobs:
           REPO_TRACE_PATH: tmp/repo-trace-functional.json
         run: bundle exec rspec --format progress --format RepoTraceFormatter
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: repo-trace-functional
           path: tmp/repo-trace-functional.json
@@ -86,8 +127,8 @@ jobs:
     runs-on: ubuntu-latest
     needs: lint
     steps:
-      - uses: actions/checkout@v5
-      - uses: ruby/setup-ruby@v1
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           ruby-version: ${{ env.RUBY_VERSION }}
           bundler: ${{ env.BUNDLER_VERSION }}
@@ -98,7 +139,7 @@ jobs:
           REPO_TRACE_PATH: tmp/repo-trace-performance.json
         run: bundle exec rspec spec/benchmarks --pattern 'spec/benchmarks/**/*_bench.rb' --format progress --format RepoTraceFormatter
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: repo-trace-performance
           path: tmp/repo-trace-performance.json
@@ -116,21 +157,21 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           persist-credentials: false
 
       # Stdlib only, so no bundle install.
-      - uses: ruby/setup-ruby@v1
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           ruby-version: ${{ env.RUBY_VERSION }}
 
       # Same-run artifacts by name, each in its own directory.
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: repo-trace-functional
           path: tmp/functional
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: repo-trace-performance
           path: tmp/performance
@@ -141,7 +182,7 @@ jobs:
           tmp/functional/repo-trace-functional.json
           tmp/performance/repo-trace-performance.json
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: repo-trace
           path: tmp/repo-trace.json
@@ -161,7 +202,7 @@ jobs:
     steps:
       - name: Mint dispatch token
         id: app-token
-        uses: actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.DISPATCH_APP_CLIENT_ID }}
           private-key: ${{ secrets.DISPATCH_APP_PRIVATE_KEY }}
@@ -185,7 +226,7 @@ jobs:
   publish:
     name: Publish to RubyGems.org
     runs-on: ubuntu-latest
-    needs: [functional, performance]
+    needs: [functional, performance, security]
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
 
     # Required for RubyGems trusted publishing to request the OIDC token.
@@ -196,9 +237,9 @@ jobs:
     environment: rubygems
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
-      - uses: ruby/setup-ruby@v1
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           ruby-version: ${{ env.RUBY_VERSION }}
           bundler: ${{ env.BUNDLER_VERSION }}
@@ -215,4 +256,4 @@ jobs:
           fi
 
       - name: Publish to RubyGems (trusted publishing)
-        uses: rubygems/release-gem@v1
+        uses: rubygems/release-gem@2654a0fe0dc39725c07fe84d7fe863a084f2424e # v1.5.0

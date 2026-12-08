@@ -104,7 +104,9 @@ functional job).
 In `lint`, after checkout: `actions/setup-go`, then
 `go install github.com/suzuki-shunsuke/pinact/v5/cmd/pinact@v5.0.2`, then
 `pinact run --fix=false --no-api -e '^greeterhq/greeter-acceptance/'`. `go-version`
-is `stable` (decided). Whether `$(go env GOPATH)/bin` is on `PATH` after
+is `stable` (decided). PATH is settled without relying on `setup-go`: the install
+step appends `$(go env GOPATH)/bin` to `$GITHUB_PATH`, and pinact runs in the next
+step. Original note: whether `$(go env GOPATH)/bin` is on `PATH` after
 `setup-go` is checked at apply time; if not, the step calls the binary by path.
 
 ### Dependabot
