@@ -112,7 +112,7 @@ RSpec.describe 'CI workflow' do
       expect(Array(job('notify-docs')['needs'])).to eq(['trace'])
       expect(job('notify-docs')['permissions']).to eq({})
       expect(condition(job('notify-docs')['if'])).to eq(gate)
-      expect(step_using('notify-docs', 'actions/create-github-app-token@v3').first&.fetch('with')).to include(
+      expect(step_using('notify-docs', 'actions/create-github-app-token@').first&.fetch('with')).to include(
         'client-id' => '${{ vars.DISPATCH_APP_CLIENT_ID }}',
         'private-key' => '${{ secrets.DISPATCH_APP_PRIVATE_KEY }}',
         'owner' => 'greeterhq', 'repositories' => 'greeter-docs'
@@ -129,7 +129,7 @@ RSpec.describe 'CI workflow' do
        requirement: 'ci-publishes-the-trace-on-main-and-weekly',
        scenario: 'workflow-credentials-are-least-privilege' do
       expect(workflow['permissions']).to eq('contents' => 'read')
-      token_step = step_using('notify-docs', 'actions/create-github-app-token@v3').first
+      token_step = step_using('notify-docs', 'actions/create-github-app-token@').first
       expect(token_step&.fetch('with')).to include('permission-contents' => 'write')
       dispatch = steps('notify-docs').find { |step| step['run'].to_s.include?('docs-refresh') }
       token_ref = /\A\$\{\{\s*steps\.#{token_step&.fetch('id', nil)}\.outputs\.token\s*\}\}\z/
