@@ -75,6 +75,8 @@ fileignoreconfig:
   checksum: 86b97b50b8a44b63454977e36af684e521f036d9f2895be2951be4d413050cca
 - filename: openspec/changes/archive/2026-11-03-add-guest-name-equality-contract/design.md
   checksum: 8ffc5c2b397050fc7ef010af5533d2e2c84e5807d10acbf91b3ee7960f8b7dc1
+- filename: openspec/specs/live-docs-traceability/spec.md
+  checksum: 5df4d72de4b8da53ba46d34f6acb4eaa40b587d1bd2da15eac593ab360150b1b
 - filename: spec/bin/repo_trace_merge_spec.rb
   checksum: fedcbac2e01d1e30b263533f72059dbb09fd26c0556b5fbbdb92f0721c63d4bc
 - filename: spec/ci_workflow_spec.rb

@@ -19,7 +19,7 @@ Spec edits in this change happen with `tests-open` active and finish with `tests
 - [x] 2.3 `spec/support/repo_trace_formatter.rb`; add `--require support/repo_trace_formatter` to `.rspec`; validate slug, location, sha and run_id patterns before writing, and run `git rev-parse HEAD` with an argument array, no shell (S3)
 - [x] 2.4 `bin/merge-repo-trace` (stdlib only, executable bit, frozen string literal); `JSON.parse` only, allowlisted keys, statuses, `source` and value patterns, no output on error (S4); confirm the gemspec does not package `bin/`
 - [x] 2.5 Update `.github/workflows/ci.yml`: schedule, formatter and artifact upload in `functional`; `performance` runs `REPO_TRACE_PATH=tmp/repo-trace-performance.json bundle exec rspec spec/benchmarks --pattern 'spec/benchmarks/**/*_bench.rb' --format progress --format RepoTraceFormatter` and uploads its trace; `trace` job (`persist-credentials: false`, same-run downloads by name, no `run-id`/`merge-multiple`), `notify-docs` job (token via `env: GH_TOKEN`, constant payload, no `${{` in `run:`), explicit `publish` condition (S5-S7)
-- [ ] 2.6 Update `.talismanrc` checksums for edited tracked files (including `.rubocop.yml` and `spec/domain/guest_name_spec.rb`)
+- [x] 2.6 Update `.talismanrc` checksums for edited tracked files (including `.rubocop.yml` and `spec/domain/guest_name_spec.rb`)
 - [x] 2.7 In `ci.yml` add top-level `permissions: {contents: read}` (keep `publish` with `id-token: write`, `contents: read`; `notify-docs` with `{}`) and pass `permission-contents: write` to `actions/create-github-app-token@v3` (S1, S2)
 - [x] 2.8 `spec/support/tag_only_diff.rb` (`RepoTrace::TagOnlyDiff`), normalising as described in design.md
 
@@ -34,6 +34,6 @@ Spec edits in this change happen with `tests-open` active and finish with `tests
   done
   ```
 - [x] 3.4 Informational: run the requested pipeline `git diff main -- spec ':!spec/support' ':!spec/trace_check_spec.rb' ':!spec/**/slug*_spec.rb' ':!spec/**/repo_trace*_spec.rb' | grep '^[-+]' | grep -v '^[-+][-+]' | grep -v 'requirement:' | grep -v 'scenario:'`. It lists only the replaced original lines, the wrapper `context`/`end` lines, the spec_helper loader block, and the new files named in design.md (`spec/ci_workflow_spec.rb`, `spec/fixtures/**`); anything else is a defect
-- [ ] 3.5 `openspec validate adopt-live-docs --strict`, then after archive `openspec validate --all --strict`
-- [ ] 3.6 Maintainer confirms the greeterhq-dispatch app grants only contents write on greeter-docs, and that the greeter-docs consumer change allowlists `client_payload[repo]` and validates the trace schema (S10). Also confirms before merge: `vars.DISPATCH_APP_CLIENT_ID`, `secrets.DISPATCH_APP_PRIVATE_KEY`, `greeterhq-dispatch` installed on greeter-docs (no fallback is added)
+- [x] 3.5 `openspec validate adopt-live-docs --strict`, then after archive `openspec validate --all --strict`
+- [x] 3.6 Confirmed (evidence under "Verification" in design.md): the greeterhq-dispatch app grants only contents write (metadata read) and is installed on only greeter-acceptance and greeter-docs (accepted deviation from "only greeter-docs"); greeter-docs does not read the dispatch payload and validates the trace schema (S10); `vars.DISPATCH_APP_CLIENT_ID` and `secrets.DISPATCH_APP_PRIVATE_KEY` exist in greeter-core (no fallback is added)
 - [x] 3.7 README note on the `repo-trace` artifact; no CHANGELOG entry (`lib/` unchanged)
