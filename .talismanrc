@@ -57,6 +57,14 @@ fileignoreconfig:
   checksum: 3d692725e20da022ceb97d80626c9a11693e14a3d02c759f20ed12fe2aefeeb3
 - filename: bin/merge-repo-trace
   checksum: 955df41b1be421ff733cf4ce374d6e28d3a3245434d5cd1feb124ef8f0bc482a
+- filename: openspec/changes/add-dependency-scanning/proposal.md
+  checksum: 86a0ae644f6f084b70e6bce8ba4b67998d9b9cea40be38da5b93542468b8e9e8
+- filename: openspec/changes/add-dependency-scanning/specs/dependency-scanning/spec.md
+  checksum: 11aa2c42d1dd564b6b0730f885fc792112f67addd8f3921f947566f8395469f8
+- filename: openspec/changes/add-dependency-scanning/tasks.md
+  checksum: 8854c8cb91010c3b2dfcb7b5c5d90b093216a3469055ca6ba9f477d69605d9ba
+- filename: openspec/changes/add-dependency-scanning/design.md
+  checksum: e0721bd26cb55f8caf9ba4c44bf6953cdbca7776031335e9409d49f3fc4d108c
 - filename: openspec/changes/adopt-live-docs/proposal.md
   checksum: 6430f53d557ad1fadeef4312c4585a6225cd0b34e6ba6a7e042c3d17398186eb
 - filename: openspec/changes/adopt-live-docs/tasks.md
