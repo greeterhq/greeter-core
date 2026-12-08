@@ -234,5 +234,28 @@ gem names, versions and advisory ids only.
 5. Tag protection: confirmed on greeter-acceptance (see "Suite tags").
 6. Security Test does not wait for `lint`.
 
+## Verification
+
+Evidence recorded at archive, after PR #8 was merged to main.
+
+- **Pinning (2.7).** The owner ran `pinact run -e '^greeterhq/greeter-acceptance/'`,
+  which pinned 20 references. `pinact run --check` exited 0, and
+  `bin/check-action-pins .github/workflows/*.yml` exited 0 with no output.
+- **Suite (3.1).** `bundle exec rspec`: 86 examples, 0 failures, and no `lib/`
+  diff. Two existing examples in `spec/ci_workflow_spec.rb` found the token step
+  by `actions/create-github-app-token@v3`. After pinning, that string no longer
+  matches, so the owner changed them to match on
+  `actions/create-github-app-token@`. The owner made this edit, not the agent.
+- **Lint and audit (3.2, 3.3).** RuboCop reports no offenses.
+  `bundle exec bundle-audit check --update` printed "No vulnerabilities found".
+- **Dependabot (3.5).** The repository's Dependabot page
+  (`github.com/greeterhq/greeter-core/network/updates`) lists two version-update
+  entries, "Gemfile" (bundler) and ".github/workflows/ci.yml" (github-actions),
+  each with a "Recent update jobs" link, so both ecosystems in
+  `.github/dependabot.yml` are registered. The Dependencies tab says "Dependency
+  graph is disabled". Version updates do not need the graph. Enabling it, which
+  Dependabot alerts need, is a follow-up outside this change.
+
 ## Follow-up
+- Enable the dependency graph so Dependabot alerts work (outside this change).
 - Other greeterHQ repos get the same job, Dependabot file and pin lint.
