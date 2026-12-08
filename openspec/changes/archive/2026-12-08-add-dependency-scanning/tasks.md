@@ -21,17 +21,17 @@ Guard closed. No edits under `spec/`. Do not hand-write SHAs and do not run pina
 - [x] 2.4 `ci.yml`: add the `security` job (name `Security Test`) with `permissions: {contents: read}`, no `needs`, checkout with `persist-credentials: false`, setup-ruby without `bundler-cache`, `bundle install`, then `bundle exec bundle-audit check --update`; verify its "audits the installed lockfile" example in `spec/security_ci_spec.rb` and `spec/advisory_scan_spec.rb` are green
 - [x] 2.5 `ci.yml`: change `publish` to `needs: [functional, performance, security]`; verify the "Publish waits for the Security Test job" example is green
 - [x] 2.6 `ci.yml`: add to `lint`, after checkout, `actions/setup-go` (`go-version: stable`), `go install github.com/suzuki-shunsuke/pinact/v5/cmd/pinact@v5.0.2` and `pinact run --fix=false --no-api -e '^greeterhq/greeter-acceptance/'`, written with tag references; verify the "Lint job installs and runs pinact" example is green and that the PATH question in design.md is settled
-- [ ] 2.7 Owner step: run `pinact run` (with API access) over `.github/workflows/`, review the diff, and confirm every `uses:` is a 40-character SHA with a `# vX.Y.Z` comment; verify `ruby bin/check-action-pins .github/workflows/*.yml` exits 0 and the "Workflows in this repo pin every action" example is green
+- [x] 2.7 Owner step: run `pinact run` (with API access) over `.github/workflows/`, review the diff, and confirm every `uses:` is a 40-character SHA with a `# vX.Y.Z` comment; verify `ruby bin/check-action-pins .github/workflows/*.yml` exits 0 and the "Workflows in this repo pin every action" example is green
 - [x] 2.8 `.talismanrc`: refresh checksums for edited tracked files that already have an entry (`.github/workflows/ci.yml`, `.rubocop.yml`, `README.md`); verify `talisman --githook pre-commit` reports nothing. Note: it only scans staged changes, so with nothing staged it proves little, and the `ci.yml` checksum goes stale again when the owner runs pinact in 2.7, so recompute it then
 - [x] 2.9 README: a short note on the Security Test job, Dependabot, and the pinning rule (`pinact run` to pin, `vX.Y.Z` for greeter-acceptance reusable workflows); verify the commands in it run as written
 
 ## 3. Verify and docs
 
-- [ ] 3.1 `bundle exec rspec` is green (the trace-check confirms every new requirement and scenario has a tagged example); no `lib/` diff (`git diff main --stat -- lib` is empty); no CHANGELOG entry (`lib/` unchanged)
-- [ ] 3.2 `bundle exec rubocop` is clean
-- [ ] 3.3 `bundle exec bundle-audit check --update` run locally against the local lockfile reports no advisories, or each finding is shown to the owner
-- [ ] 3.4 `openspec validate add-dependency-scanning --strict --no-interactive` passes; after archive, `openspec validate --all --strict --no-interactive` passes with a written Purpose in the main spec
-- [ ] 3.5 Owner confirms in the repository settings, after merge, that Dependabot version updates are enabled
+- [x] 3.1 `bundle exec rspec` is green (the trace-check confirms every new requirement and scenario has a tagged example); no `lib/` diff (`git diff main --stat -- lib` is empty); no CHANGELOG entry (`lib/` unchanged)
+- [x] 3.2 `bundle exec rubocop` is clean
+- [x] 3.3 `bundle exec bundle-audit check --update` run locally against the local lockfile reports no advisories, or each finding is shown to the owner
+- [x] 3.4 `openspec validate add-dependency-scanning --strict --no-interactive` passes; after archive, `openspec validate --all --strict --no-interactive` passes with a written Purpose in the main spec
+- [x] 3.5 Owner confirms in the repository settings, after merge, that Dependabot version updates are enabled
 - [x] 3.7 The `dependencies` label exists on greeter-core: created by the owner
 - [x] 3.6 Tag protection on greeter-acceptance suite tags: confirmed by the owner (ruleset `suite-tags`, target `tag`, `refs/tags/v*`, active; rules `creation`, `update`, `deletion`, `non_fast_forward`); recorded in design.md under "Suite tags"
 

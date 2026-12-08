@@ -79,6 +79,8 @@ fileignoreconfig:
   checksum: 584f010fa80c0786669839a1426ba46d6013bd29dc4e1ac279fc882b77b0bfa7
 - filename: openspec/changes/archive/2026-11-03-add-guest-name-equality-contract/tasks.md
   checksum: 439019cdb4cb452174f35dee3ac5d4406223241a2c2a4f2f933e6d65ed14679a
+- filename: openspec/specs/dependency-scanning/spec.md
+  checksum: bcd0ac72f4490b9f17a0f502d91725eb01fc8fae2d8901255e0668a6681c5936  
 - filename: openspec/specs/greeting-core/spec.md
   checksum: 86b97b50b8a44b63454977e36af684e521f036d9f2895be2951be4d413050cca
 - filename: openspec/changes/archive/2026-11-03-add-guest-name-equality-contract/design.md
